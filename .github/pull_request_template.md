@@ -20,7 +20,7 @@ Permission Matrix (Superadmin/Admin/User) - Each role can do only what the matri
 - Tested the permission matrix by trying each right as superadmin, admin, and user, including opening restricted pages directly by URL.
 - Ran the automated smoke test (login, then main page).
 - Checked results in the database where needed (for example, `audit_log` entries).
-- Bugs found: none / see [link to bug report] (choose one)
+- Bugs found: none
 
 ## Checklist
 - [✅] Code has been tested.
