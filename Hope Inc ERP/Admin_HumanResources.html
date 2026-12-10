@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Human Resources | Hope, Inc. ERP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin hr">
+  <div class="page">
+
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="logo" aria-hidden="true">H</span>
+        <span class="brand-name">Hope, Inc. ERP</span>
+      </div>
+
+      <nav class="nav" aria-label="Main">
+        <a class="nav-link" href="Admin_Homepage.html">Dashboard</a>
+        <a class="nav-link" href="Admin_Customers.html">Customers</a>
+        <a class="nav-link" href="Admin_Products.html">Products</a>
+        <a class="nav-link is-active" href="Admin_HumanResources.html" aria-current="page">Human Resources</a>
+        <a class="nav-link" href="Admin_Sales.html">Sales</a>
+        <a class="nav-link" href="#">Reports</a>
+        <a class="nav-link" href="Admin_UserManagement.html">User Management</a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <a class="logout" href="Start-Up%20Page.html">Log out</a>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="userbar">
+        <p class="welcome">Welcome, ADMIST!</p>
+        <div class="user">
+          <span class="role-badge">ADMIN</span>
+          <span class="avatar" aria-label="Account menu">M</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <h1 class="page-title">Human Resources</h1>
+
+        <div class="tabs" role="tablist" aria-label="Human Resources sections">
+          <button class="tab is-active" type="button" role="tab" aria-selected="true">Employees</button>
+          <button class="tab" type="button" role="tab" aria-selected="false">Jobs</button>
+          <button class="tab" type="button" role="tab" aria-selected="false">Departments</button>
+        </div>
+
+        <div class="toolbar">
+          <h2 class="toolbar-title">Employees</h2>
+
+          <div class="chips" role="group" aria-label="Filter by status">
+            <button class="chip is-active" type="button" aria-pressed="true">Active(2)</button>
+            <button class="chip" type="button" aria-pressed="false">Inactive (3)</button>
+            <button class="chip" type="button" aria-pressed="false">All</button>
+          </div>
+
+          <input class="search" type="search" placeholder="Search Employees" aria-label="Search employees">
+          <button class="add-btn" type="button">+Add Employee</button>
+        </div>
+
+        <div class="table-card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">EMP-no</th>
+                <th scope="col">Last Name</th>
+                <th scope="col">First Name</th>
+                <th scope="col">Gender</th>
+                <th scope="col">Birth Date</th>
+                <th scope="col">Hire Date</th>
+                <th scope="col">Sep Date</th>
+                <th scope="col">Status</th>
+                <th scope="col">Stamp</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Example row. Copy this to add an employee:
+              <tr>
+                <td>E-0001</td><td>Doe</td><td>Jane</td><td>F</td>
+                <td>1990-01-31</td><td>2024-03-01</td><td></td>
+                <td>Active</td><td>2026-12-08</td><td>Edit | Delete</td>
+              </tr>
+              -->
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+
+  </div>
+</body>
+</html>

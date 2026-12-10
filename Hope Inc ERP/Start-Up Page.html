@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hope, Inc. ERP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="startup">
+  <div class="page">
+
+    <header class="banner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <h1 class="brand-name">Hope, Inc. ERP</h1>
+      </div>
+      <p class="tagline">Run your entire business with confidence</p>
+    </header>
+
+    <main class="hero">
+      <p class="hero-text">
+        Hope, Inc. ERP unifies Customer Management, Product Catalog,
+        Human Resources, and Sales into one powerful platform.
+        Built for teams of every size.
+      </p>
+
+      <div class="actions">
+        <button class="btn btn-primary" type="button" id="open-signin">Sign In to Dashboard</button>
+        <a class="btn btn-secondary" href="Register.html">Register</a>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Sign-in pop-up -->
+  <dialog class="signin" id="signin" aria-labelledby="signin-title">
+    <div class="signin-box">
+      <button class="signin-close" type="button" data-close aria-label="Close">&times;</button>
+
+      <!-- View 1: sign in -->
+      <section id="view-signin">
+        <h2 class="signin-title" id="signin-title">Sign in</h2>
+        <p class="signin-sub">Welcome back. Enter your details to open the dashboard.</p>
+
+        <form id="signin-form">
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@hopeinc.com" required>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+          </div>
+
+          <button class="link-btn" type="button" id="show-reset">Forgot password?</button>
+
+          <button class="btn btn-primary" type="submit">Sign In</button>
+        </form>
+      </section>
+
+      <!-- View 2: forgot password -->
+      <section id="view-reset" hidden>
+        <h2 class="signin-title">Reset your password</h2>
+        <p class="signin-sub">Enter your email and we will send you a link to reset it.</p>
+
+        <form id="reset-form">
+          <div class="field">
+            <label for="reset-email">Email</label>
+            <input id="reset-email" name="reset-email" type="email" autocomplete="email" placeholder="you@hopeinc.com" required>
+          </div>
+
+          <p class="signin-note" id="reset-done" role="status" hidden>
+            If an account exists for that email, a reset link is on its way.
+          </p>
+
+          <button class="btn btn-primary" type="submit">Send Reset Link</button>
+          <button class="link-btn" type="button" id="show-signin">Back to sign in</button>
+        </form>
+      </section>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User Management | Hope, Inc. ERP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Small additions for the live user list */
+    .page-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .page-head .page-title { margin: 0; }
+    #add-user-btn { width: auto; padding: 10px 18px; }
+    .users-message { margin: 0 0 12px; padding: 10px 14px; border-radius: 8px; background: #e6f6ec; color: #14532d; font-size: 14px; }
+    .users-message.is-error { background: #fdecea; color: #991b1b; }
+    .status { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #eee; color: #444; }
+    .status-approved { background: #e6f6ec; color: #14532d; }
+    .status-pending  { background: #fef3c7; color: #92400e; }
+    .status-blocked, .status-rejected { background: #fdecea; color: #991b1b; }
+    .status-invited { background: #e0ecff; color: #1e3a8a; }
+    .row-actions a { cursor: pointer; }
+    .role-select { padding: 4px 8px; border: 1px solid #ccc; border-radius: 6px; background: #fffdf7; font: inherit; font-size: 14px; }
+
+    /* Pop-ups (add user, edit user, rights) */
+    .user-dialog { margin: auto; max-height: calc(100vh - 32px); border: 1px solid #d9d4c5; border-radius: 16px; padding: 28px; width: min(480px, 92vw); background: #fffdf7; }
+    .user-dialog::backdrop { background: rgba(0, 0, 0, .45); }
+    .user-dialog h2 { margin: 0 0 4px; font-size: 22px; }
+    .user-dialog .dialog-sub { margin: 0 0 8px; font-size: 14px; color: #6b6b6b; }
+    .user-dialog label { display: block; font-size: 13px; font-weight: 600; margin: 14px 0 4px; }
+    .user-dialog input:not([type="checkbox"]), .user-dialog select { width: 100%; box-sizing: border-box; padding: 9px 10px; border: 1px solid #ccc; border-radius: 8px; background: #fff; font: inherit; }
+    .user-dialog input:disabled, .user-dialog select:disabled { background: #f1efe8; color: #777; cursor: not-allowed; }
+    .user-dialog .two-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .user-dialog .dialog-actions { display: flex; gap: 10px; margin-top: 22px; }
+    .user-dialog .dialog-actions .btn { width: auto; }
+    .user-dialog .dialog-actions .btn-primary { flex: 1; }
+    .user-dialog .users-message { margin: 14px 0 0; }
+    .dialog-close { position: absolute; top: 16px; right: 18px; width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: #6b7280; font-size: 26px; line-height: 1; cursor: pointer; }
+    .dialog-close:hover { background: #eee; }
+
+    /* Rights pop-up */
+    #rights-user { width: min(780px, 94vw); }
+    .rights-scroll { max-height: 55vh; overflow-y: auto; margin-top: 14px; padding-right: 6px; }
+    .rights-group { border: 1px solid #e2ddcd; border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; background: #fff; }
+    .rights-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .user-dialog .rights-title { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 16px; font-weight: 700; }
+    .rights-quick { display: flex; gap: 6px; }
+    .rights-quick button { border: 0; border-radius: 8px; background: #eef0ec; padding: 4px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .rights-quick button:hover { background: #e0e4dc; }
+    .rights-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; margin-top: 12px; }
+    .user-dialog .rights-grid label { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; font-weight: 400; }
+    .user-dialog .rights-grid label.is-disabled { color: #a3a3a3; }
+    @media (max-width: 520px) { .rights-grid, .user-dialog .two-cols { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="admin users">
+  <div class="page">
+
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="logo" aria-hidden="true">H</span>
+        <span class="brand-name">Hope, Inc. ERP</span>
+      </div>
+
+      <nav class="nav" aria-label="Main">
+        <a class="nav-link" href="Admin_Homepage.html">Dashboard</a>
+        <a class="nav-link" href="Admin_Customers.html">Customers</a>
+        <a class="nav-link" href="Admin_Products.html">Products</a>
+        <a class="nav-link" href="Admin_HumanResources.html">Human Resources</a>
+        <a class="nav-link" href="Admin_Sales.html">Sales</a>
+        <a class="nav-link" href="#">Reports</a>
+        <a class="nav-link is-active" href="Admin_UserManagement.html" aria-current="page">User Management</a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <a class="logout" href="Start-Up%20Page.html">Log out</a>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="userbar">
+        <p class="welcome">Welcome!</p>
+        <div class="user">
+          <span class="role-badge">ADMIN</span>
+          <span class="avatar" aria-label="Account menu">M</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-head">
+          <h1 class="page-title">User Management</h1>
+          <button class="btn btn-primary" type="button" id="add-user-btn">+ Add User</button>
+        </div>
+
+        <p class="users-message" id="users-message" role="status" hidden></p>
+
+        <div class="table-card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Role</th>
+                <th scope="col">Status</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <!-- Rows are filled in by script.js from the Supabase "profiles" and "invites" tables -->
+            <tbody id="users-body">
+              <tr><td colspan="5">Loading users…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+
+  </div>
+
+  <!-- Add user pop-up -->
+  <dialog class="user-dialog" id="add-user" aria-labelledby="add-user-title">
+    <form id="add-user-form">
+      <button class="dialog-close" type="button" data-close aria-label="Close">&times;</button>
+      <h2 id="add-user-title">Add User</h2>
+      <p class="dialog-sub">Account details</p>
+
+      <div class="two-cols">
+        <div>
+          <label for="add-first">First Name</label>
+          <input id="add-first" type="text" autocomplete="off" required>
+        </div>
+        <div>
+          <label for="add-last">Last Name</label>
+          <input id="add-last" type="text" autocomplete="off" required>
+        </div>
+      </div>
+
+      <label for="add-email">Email</label>
+      <input id="add-email" type="email" autocomplete="off" required>
+
+      <div class="two-cols">
+        <div>
+          <label for="add-role">Role</label>
+          <select id="add-role"></select>   <!-- options are filled in by script.js -->
+        </div>
+        <div>
+          <label for="add-status">Status</label>
+          <select id="add-status">
+            <option value="approved">Active</option>
+            <option value="pending">Pending</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="users-message is-error" id="add-user-error" role="alert" hidden></p>
+
+      <div class="dialog-actions">
+        <button class="btn btn-primary" type="submit">Save User</button>
+        <button class="btn btn-secondary" type="button" data-close>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Edit user pop-up -->
+  <dialog class="user-dialog" id="edit-user" aria-labelledby="edit-user-title">
+    <form id="edit-user-form">
+      <button class="dialog-close" type="button" data-close aria-label="Close">&times;</button>
+      <h2 id="edit-user-title">Edit User</h2>
+      <p class="dialog-sub">Account details</p>
+
+      <div class="two-cols">
+        <div>
+          <label for="edit-first">First Name</label>
+          <input id="edit-first" type="text" autocomplete="off" required>
+        </div>
+        <div>
+          <label for="edit-last">Last Name</label>
+          <input id="edit-last" type="text" autocomplete="off" required>
+        </div>
+      </div>
+
+      <!-- The email is the person's login, so it is shown but cannot be changed here -->
+      <label for="edit-email">Email</label>
+      <input id="edit-email" type="email" disabled>
+
+      <div class="two-cols">
+        <div>
+          <label for="edit-role">Role</label>
+          <select id="edit-role"></select>     <!-- filled in by script.js -->
+        </div>
+        <div>
+          <label for="edit-status">Status</label>
+          <select id="edit-status"></select>   <!-- filled in by script.js -->
+        </div>
+      </div>
+
+      <p class="users-message is-error" id="edit-user-error" role="alert" hidden></p>
+
+      <div class="dialog-actions">
+        <button class="btn btn-primary" type="submit">Save User</button>
+        <button class="btn btn-secondary" type="button" data-close>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Rights pop-up -->
+  <dialog class="user-dialog" id="rights-user" aria-labelledby="rights-user-title">
+    <form id="rights-user-form">
+      <button class="dialog-close" type="button" data-close aria-label="Close">&times;</button>
+      <h2 id="rights-user-title">Rights</h2>
+      <p class="dialog-sub" id="rights-user-sub"></p>
+
+      <!-- Modules and checkboxes are built by script.js from RIGHTS_CATALOG -->
+      <div class="rights-scroll" id="rights-groups"></div>
+
+      <p class="users-message is-error" id="rights-user-error" role="alert" hidden></p>
+
+      <div class="dialog-actions">
+        <button class="btn btn-primary" type="submit">Save Rights</button>
+        <button class="btn btn-secondary" type="button" data-close>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

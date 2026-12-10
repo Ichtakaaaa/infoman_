@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Homepage | Hope, Inc. ERP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin">
+  <div class="page">
+
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="logo" aria-hidden="true">H</span>
+        <span class="brand-name">Hope, Inc. ERP</span>
+      </div>
+
+      <nav class="nav" aria-label="Main">
+        <a class="nav-link is-active" href="Admin_Homepage.html" aria-current="page">Dashboard</a>
+        <a class="nav-link" href="Admin_Customers.html">Customers</a>
+        <a class="nav-link" href="Admin_Products.html">Products</a>
+        <a class="nav-link" href="Admin_HumanResources.html">Human Resources</a>
+        <a class="nav-link" href="Admin_Sales.html">Sales</a>
+        <a class="nav-link" href="#">Reports</a>
+        <a class="nav-link" href="Admin_UserManagement.html">User Management</a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <a class="logout" href="Start-Up%20Page.html">Log out</a>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="userbar">
+        <p class="welcome">Welcome, ADMIST!</p>
+        <div class="user">
+          <span class="role-badge">ADMIN</span>
+          <span class="avatar" aria-label="Account menu">M</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="stats" aria-label="Business summary">
+          <article class="card">
+            <h2 class="card-label">Total Customers</h2>
+            <p class="card-value">32</p>
+          </article>
+          <article class="card">
+            <h2 class="card-label">Products</h2>
+            <p class="card-value">632</p>
+          </article>
+          <article class="card">
+            <h2 class="card-label">Open Orders</h2>
+            <p class="card-value">102</p>
+          </article>
+          <article class="card">
+            <h2 class="card-label">Revenue</h2>
+            <p class="card-value">$132k</p>
+          </article>
+        </section>
+      </main>
+    </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="script.js"></script>
+  </div>
+</body>
+</html>

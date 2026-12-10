@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register | Hope, Inc. ERP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="startup register-page">
+  <div class="page">
+
+    <header class="banner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <h1 class="brand-name">Hope, Inc. ERP</h1>
+      </div>
+      <p class="tagline">Run your entire business with confidence</p>
+    </header>
+
+    <main class="register">
+
+      <!-- Registration form -->
+      <section class="register-card" id="register-card">
+        <h2 class="signin-title">Create your account</h2>
+        <p class="signin-sub">New accounts are reviewed by an administrator before you can sign in.</p>
+
+        <form id="register-form">
+          <div class="field-row">
+            <div class="field">
+              <label for="first-name">First name</label>
+              <input id="first-name" name="first-name" type="text" autocomplete="given-name" required>
+            </div>
+            <div class="field">
+              <label for="last-name">Last name</label>
+              <input id="last-name" name="last-name" type="text" autocomplete="family-name" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="reg-email">Email</label>
+            <input id="reg-email" name="email" type="email" autocomplete="email" placeholder="you@hopeinc.com" required>
+          </div>
+
+          <div class="field">
+            <label for="reg-password">Password</label>
+            <input id="reg-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+            <p class="field-hint">At least 8 characters.</p>
+          </div>
+
+          <div class="field">
+            <label for="reg-confirm">Confirm password</label>
+            <input id="reg-confirm" name="confirm" type="password" autocomplete="new-password" minlength="8" required>
+          </div>
+
+          <p class="field-error" id="register-error" role="alert" hidden></p>
+
+          <button class="btn btn-primary" type="submit">Register</button>
+        </form>
+
+        <p class="register-foot">
+          Already have an account? <a href="Start-Up%20Page.html">Back to sign in</a>
+        </p>
+      </section>
+
+      <!-- Shown after a successful registration -->
+      <section class="register-card" id="register-done" hidden>
+        <h2 class="signin-title">Registration received</h2>
+        <p class="signin-sub">
+          Thank you. Your account is pending approval. An administrator needs to approve it before you can sign in.
+        </p>
+        <a class="btn btn-primary" href="Start-Up%20Page.html">Back to Start-Up Page</a>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

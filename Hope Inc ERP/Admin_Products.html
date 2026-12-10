@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products | Hope, Inc. ERP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Small additions for the live product list */
+    .page-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .page-head .page-title { margin: 0; }
+    #add-product-btn { width: auto; padding: 10px 18px; }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .toolbar .search { flex: 1 1 260px; max-width: 420px; margin: 0; }
+    .tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 10px; background: #eceae1; }
+    .tabs button { border: 0; border-radius: 8px; background: transparent; padding: 7px 14px; font: inherit; font-size: 14px; font-weight: 500; color: #5c5c5c; cursor: pointer; }
+    .tabs button.is-active { background: #fff; color: #111; font-weight: 600; box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
+    .users-message { margin: 0 0 12px; padding: 10px 14px; border-radius: 8px; background: #e6f6ec; color: #14532d; font-size: 14px; }
+    .users-message.is-error { background: #fdecea; color: #991b1b; }
+    .status { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #eee; color: #444; }
+    .status-approved { background: #e6f6ec; color: #14532d; }
+    .status-inactive { background: #eceae1; color: #5c5c5c; }
+    .row-actions a { cursor: pointer; }
+    .stamp-cell { font-size: 12px; color: #666; }
+    .code-cell { font-weight: 600; }
+
+    /* Pop-ups (add / edit product, price history, add / edit price) */
+    .user-dialog { margin: auto; max-height: calc(100vh - 32px); border: 1px solid #d9d4c5; border-radius: 16px; padding: 28px; width: min(480px, 92vw); background: #fffdf7; }
+    .user-dialog::backdrop { background: rgba(0, 0, 0, .45); }
+    .user-dialog h2 { margin: 0 0 4px; font-size: 22px; }
+    .user-dialog .dialog-sub { margin: 0 0 8px; font-size: 14px; color: #6b6b6b; }
+    .user-dialog label { display: block; font-size: 13px; font-weight: 600; margin: 14px 0 4px; }
+    .user-dialog input, .user-dialog select { width: 100%; box-sizing: border-box; padding: 9px 10px; border: 1px solid #ccc; border-radius: 8px; background: #fff; font: inherit; }
+    .user-dialog input:disabled { background: #f1efe8; color: #777; cursor: not-allowed; }
+    .user-dialog .dialog-actions { display: flex; gap: 10px; margin-top: 22px; }
+    .user-dialog .dialog-actions .btn { width: auto; }
+    .user-dialog .dialog-actions .btn-primary { flex: 1; }
+    .user-dialog .users-message { margin: 14px 0 0; }
+    .dialog-close { position: absolute; top: 16px; right: 18px; width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: #6b7280; font-size: 26px; line-height: 1; cursor: pointer; }
+    .dialog-close:hover { background: #eee; }
+    #prices-dialog { width: min(720px, 94vw); }
+    #prices-dialog .table-card { margin-top: 14px; }
+    #add-price-btn { width: auto; padding: 8px 16px; margin-top: 10px; }
+  </style>
+</head>
+<body class="admin products">
+  <div class="page">
+
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="logo" aria-hidden="true">H</span>
+        <span class="brand-name">Hope, Inc. ERP</span>
+      </div>
+
+      <nav class="nav" aria-label="Main">
+        <a class="nav-link" href="Admin_Homepage.html">Dashboard</a>
+        <a class="nav-link" href="Admin_Customers.html">Customers</a>
+        <a class="nav-link is-active" href="Admin_Products.html" aria-current="page">Products</a>
+        <a class="nav-link" href="Admin_HumanResources.html">Human Resources</a>
+        <a class="nav-link" href="Admin_Sales.html">Sales</a>
+        <a class="nav-link" href="#">Reports</a>
+        <a class="nav-link" href="Admin_UserManagement.html">User Management</a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <a class="logout" href="Start-Up%20Page.html">Log out</a>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="userbar">
+        <p class="welcome">Welcome!</p>
+        <div class="user">
+          <span class="role-badge">ADMIN</span>
+          <span class="avatar" aria-label="Account menu">M</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-head">
+          <h1 class="page-title">Product Management</h1>
+          <button class="btn btn-primary" type="button" id="add-product-btn">+ Add Product</button>
+        </div>
+
+        <p class="users-message" id="products-message" role="status" hidden></p>
+
+        <div class="toolbar">
+          <input class="search" type="search" id="product-search" placeholder="Search Product" aria-label="Search product">
+
+          <!-- Only shown to admins and super admins (script.js) -->
+          <div class="tabs" id="product-tabs" aria-label="Filter products" hidden>
+            <button type="button" data-view="active">Active</button>
+            <button type="button" data-view="inactive">Inactive</button>
+            <button type="button" data-view="all">All</button>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Prod Code</th>
+                <th scope="col">Description</th>
+                <th scope="col">Unit</th>
+                <th scope="col">Current Price</th>
+                <th scope="col" data-admin-only>Status</th>
+                <th scope="col" data-admin-only>Stamp</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <!-- Rows are filled in by script.js from the Supabase "product" and "pricehist" tables -->
+            <tbody id="products-body">
+              <tr><td colspan="7">Loading products…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+
+  </div>
+
+  <!-- Add / Edit product pop-up -->
+  <dialog class="user-dialog" id="product-dialog" aria-labelledby="product-title">
+    <form id="product-form">
+      <button class="dialog-close" type="button" data-close aria-label="Close">&times;</button>
+      <h2 id="product-title">Add Product</h2>
+      <p class="dialog-sub" id="product-sub">Enter new product details</p>
+
+      <label for="prod-code">Product Code</label>
+      <input id="prod-code" type="text" placeholder="e.g. AD0007" maxlength="6" pattern="[A-Za-z]{2}[0-9]{4}" title="2 letters followed by 4 digits, for example AD0007" autocomplete="off" required>
+
+      <label for="prod-desc">Description</label>
+      <input id="prod-desc" type="text" placeholder="Product description" maxlength="30" autocomplete="off" required>
+
+      <label for="prod-unit">Unit</label>
+      <select id="prod-unit" required>
+        <option value="" disabled selected>Choose a unit</option>
+        <!-- units are added by script.js -->
+      </select>
+
+      <p class="users-message is-error" id="product-error" role="alert" hidden></p>
+
+      <div class="dialog-actions">
+        <button class="btn btn-primary" type="submit" id="product-save">Save Product</button>
+        <button class="btn btn-secondary" type="button" data-close>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Price history pop-up -->
+  <dialog class="user-dialog" id="prices-dialog" aria-labelledby="prices-title">
+    <button class="dialog-close" type="button" data-close aria-label="Close">&times;</button>
+    <h2 id="prices-title">Price History</h2>
+    <p class="dialog-sub" id="prices-sub"></p>
+    <button class="btn btn-primary" type="button" id="add-price-btn">+ Add Price</button>
+
+    <div class="table-card">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">Effective Date</th>
+            <th scope="col">Unit Price</th>
+            <th scope="col">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="prices-body"></tbody>
+      </table>
+    </div>
+  </dialog>
+
+  <!-- Add / Edit price pop-up -->
+  <dialog class="user-dialog" id="price-dialog" aria-labelledby="price-title">
+    <form id="price-form">
+      <button class="dialog-close" type="button" data-close aria-label="Close">&times;</button>
+      <h2 id="price-title">Add Price</h2>
+      <p class="dialog-sub">The newest price whose date has arrived is the current price.</p>
+
+      <label for="price-date">Effective Date</label>
+      <input id="price-date" type="date" required>
+
+      <label for="price-amount">Unit Price</label>
+      <input id="price-amount" type="number" step="0.01" min="0.01" max="99999999.99" placeholder="0.00" required>
+
+      <p class="users-message is-error" id="price-error" role="alert" hidden></p>
+
+      <div class="dialog-actions">
+        <button class="btn btn-primary" type="submit" id="price-save">Save Price</button>
+        <button class="btn btn-secondary" type="button" data-close>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
