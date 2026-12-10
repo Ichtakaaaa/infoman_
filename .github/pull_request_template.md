@@ -3,16 +3,21 @@
 Briefly describe the changes made.
 
 ## Changes Made
-- For S1-TST-03, working features for admin and superadmin. No issues but needs improve later.
-- S1-TST-02, Working Log-out, log-in, and set password.
-- S1-TST-04, Able to correctly use roles for super admin, admin, and user, and only make user limited of use to avoid abusing the database.
-- And lastly S1-TST-05, Able to directly to the homepage after logging in
-- Still reviewing the S1-TST-06 and 01
-
+- - **S1-TST-01:** 
+Register Account, - User can register an account but an duplicate email is reject.
+Sign-In to Dashboard (aka Login) - Valid credentials will go directly to homepage/dashboard. Wrong Email o Password will cannot sign-in
+Reset Password - A reset link or token is sent through email, and only works once. As expired or already-used token is reject.
+Add, edit, block/unblock, approve - Each action works for user who have the right. A blocked user cannot sign in and unblocked user can again. Making a user lets it sign-in after superadmin o admin unblocks
+Permission Matrix (Superadmin/Admin/User) - Each role can do only what the matrix allows. But restricted pages and actions are denied.
+- **S1-TST-02:** Log-in, log-out, and set password work as expected.
+- **S1-TST-03:** User management features work for admin and superadmin. No issues found, but some improvements are needed later.
+- **S1-TST-04:** Roles work correctly for superadmin, admin, and user. The user role is limited to its allowed actions, which protects the database from misuse.
+- **S1-TST-05:** After logging in, the user goes directly to the homepage (smoke test passed).
+- **S1-TST-06:** In review (bug reports and fix verification).
 ## Testing
 Explain how you tested the changes.
 
 ## Checklist
 - [✅] Code has been tested.
 - [✅] Changes have been reviewed.
-- [✅] Documentation has been updated if necessary.
+- [ ] Documentation has been updated if necessary.
