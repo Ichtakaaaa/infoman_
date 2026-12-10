@@ -1,0 +1,13 @@
+{
+  "name": "hope-erp-database",
+  "private": true,
+  "scripts": {
+    "migrate": "node --env-file=.env migrate.js"
+  },
+  "dependencies": {
+    "pg": "8.13.1"
+  },
+  "engines": {
+    "node": ">=20.6"
+  }
+}
