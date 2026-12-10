@@ -15,7 +15,12 @@ Permission Matrix (Superadmin/Admin/User) - Each role can do only what the matri
 - **S1-TST-05:** After logging in, the user goes directly to the homepage (smoke test passed).
 - **S1-TST-06:** In review (bug reports and fix verification).
 ## Testing
-Explain how you tested the changes.
+- Ran manual test cases for register, login, logout, and set/reset password.
+- Tested user management (add, edit, block/unblock, approve) as admin and superadmin.
+- Tested the permission matrix by trying each right as superadmin, admin, and user, including opening restricted pages directly by URL.
+- Ran the automated smoke test (login, then main page).
+- Checked results in the database where needed (for example, `audit_log` entries).
+- Bugs found: none / see [link to bug report] (choose one)
 
 ## Checklist
 - [✅] Code has been tested.
